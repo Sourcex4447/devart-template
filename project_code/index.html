@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dubai Credit Card Optimizer</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8d08a;
+      --dark:    #0f1117;
+      --dark2:   #1a1d27;
+      --dark3:   #22263a;
+      --card-bg: #1e2235;
+      --border:  #2e3352;
+      --text:    #e0e4f4;
+      --muted:   #8890b0;
+      --green:   #3ecf8e;
+      --red:     #e05c5c;
+      --blue:    #4f8ef7;
+      --purple:  #9b59f5;
+      --orange:  #f5944f;
+      --radius:  12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0d1021 0%, #1a1440 50%, #0d1021 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      margin-top: 0.6rem;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 0 3rem;
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Panel ── */
+    .panel {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .panel-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Spend Input ── */
+    .spend-grid { display: grid; gap: 0.85rem; }
+    .spend-item label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .input-wrap:focus-within { border-color: var(--gold); }
+    .input-wrap span {
+      padding: 0 0.6rem;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 0.55rem 0.6rem 0.55rem 0;
+    }
+    .input-wrap input::placeholder { color: var(--border); }
+
+    /* ── Filter Tags ── */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .tag-btn {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tag-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+    }
+    .tag-btn:hover:not(.active) { border-color: var(--muted); color: var(--text); }
+
+    /* ── Calculate Button ── */
+    .calc-btn {
+      width: 100%;
+      margin-top: 1.2rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold) 0%, #a8812a 100%);
+      color: #0f1117;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .calc-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .calc-btn:active { transform: translateY(0); }
+
+    /* ── Summary Stats ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .stat-box {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .stat-box .val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-box .lbl { font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── Category Chips ── */
+    .cat-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .cat-chip {
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .cat-chip.all   { background: rgba(79,142,247,0.15); color: var(--blue);   border-color: var(--blue); }
+    .cat-chip.fly   { background: rgba(155,89,245,0.15); color: var(--purple); border-color: var(--purple); }
+    .cat-chip.hot   { background: rgba(245,148,79,0.15); color: var(--orange); border-color: var(--orange); }
+    .cat-chip.groc  { background: rgba(62,207,142,0.15); color: var(--green);  border-color: var(--green); }
+    .cat-chip.loc   { background: rgba(201,168,76,0.15); color: var(--gold);   border-color: var(--gold); }
+    .cat-chip:hover { opacity: 0.8; transform: translateY(-1px); }
+
+    /* ── Card Result ── */
+    .card-result {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .card-result:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .card-result.expanded { border-color: var(--gold); }
+
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .card-rank {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      background: var(--dark3);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .card-rank.top1 { background: rgba(201,168,76,0.2); color: var(--gold); border-color: var(--gold); }
+    .card-rank.top2 { background: rgba(192,192,192,0.1); color: #c0c0c0; border-color: #c0c0c0; }
+    .card-rank.top3 { background: rgba(205,127,50,0.1); color: #cd7f32; border-color: #cd7f32; }
+
+    .card-info { flex: 1; min-width: 0; }
+    .card-name { font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-bank { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .pill {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    .pill.miles   { color: var(--purple); border-color: var(--purple); background: rgba(155,89,245,0.1); }
+    .pill.cashback{ color: var(--green);  border-color: var(--green);  background: rgba(62,207,142,0.1); }
+    .pill.points  { color: var(--blue);   border-color: var(--blue);   background: rgba(79,142,247,0.1); }
+    .pill.lounge  { color: var(--gold);   border-color: var(--gold);   background: rgba(201,168,76,0.1); }
+    .pill.islamic { color: var(--orange); border-color: var(--orange); background: rgba(245,148,79,0.1); }
+    .pill.nofee   { color: var(--green);  border-color: var(--green);  background: rgba(62,207,142,0.1); }
+
+    .card-value-col { text-align: right; min-width: 90px; }
+    .net-val { font-size: 1.1rem; font-weight: 800; color: var(--green); }
+    .net-val.negative { color: var(--red); }
+    .net-lbl { font-size: 0.62rem; color: var(--muted); }
+
+    /* ── Bar Chart ── */
+    .bars-section { margin-top: 1rem; display: none; }
+    .card-result.expanded .bars-section { display: block; }
+    .bar-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .bar-label { width: 65px; font-size: 0.72rem; color: var(--muted); text-align: right; flex-shrink: 0; }
+    .bar-track { flex: 1; height: 8px; background: var(--dark3); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+    .bar-fill.fly  { background: var(--purple); }
+    .bar-fill.hot  { background: var(--orange); }
+    .bar-fill.groc { background: var(--green);  }
+    .bar-fill.loc  { background: var(--gold);   }
+    .bar-val { width: 80px; font-size: 0.72rem; color: var(--text); text-align: right; flex-shrink: 0; }
+
+    .expand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .benefits-list { margin-top: 0.75rem; display: none; }
+    .card-result.expanded .benefits-list { display: block; }
+    .benefits-list ul { list-style: none; padding: 0; }
+    .benefits-list li {
+      font-size: 0.78rem;
+      color: var(--text);
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .benefits-list li:last-child { border-bottom: none; }
+    .benefits-list li::before { content: "→"; color: var(--gold); flex-shrink: 0; }
+
+    .signup-box {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      display: none;
+    }
+    .card-result.expanded .signup-box { display: block; }
+    .signup-box .label { color: var(--gold); font-weight: 600; margin-bottom: 0.25rem; }
+
+    /* ── Best Per Category ── */
+    .best-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 600px) { .best-grid { grid-template-columns: 1fr; } }
+    .best-cat {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+    .best-cat .cat-name { font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .best-cat .card-n { font-size: 0.82rem; font-weight: 600; }
+    .best-cat .cat-earn { font-size: 0.75rem; color: var(--green); margin-top: 0.2rem; }
+
+    /* ── Empty State ── */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .empty-state p { font-size: 0.85rem; }
+
+    /* ── Tooltip ── */
+    .tooltip-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      border: 1px solid var(--muted);
+      font-size: 0.6rem;
+      color: var(--muted);
+      cursor: help;
+      margin-left: 0.3rem;
+      position: relative;
+    }
+    .tooltip-icon:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.72rem;
+      color: var(--text);
+      width: 200px;
+      z-index: 10;
+      white-space: normal;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.7;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Dubai Credit Card Optimizer</h1>
+  <p>Find the best credit card for your lifestyle — flights, hotels, grocery &amp; local AED spends.</p>
+  <span class="badge">UAE Market · 2025–2026</span>
+</div>
+
+<div class="container">
+  <div class="main-grid">
+
+    <!-- ── Left: Inputs ── -->
+    <aside>
+      <div class="panel">
+        <div class="panel-title">Your Monthly Spending</div>
+        <div class="spend-grid">
+          <div class="spend-item">
+            <label>✈ Flights &amp; Airline Tickets</label>
+            <div class="input-wrap">
+              <span>AED</span>
+              <input type="number" id="s-flights" value="2000" min="0" step="100" />
+            </div>
+          </div>
+          <div class="spend-item">
+            <label>🏨 Hotels &amp; Accommodation</label>
+            <div class="input-wrap">
+              <span>AED</span>
+              <input type="number" id="s-hotels" value="1000" min="0" step="100" />
+            </div>
+          </div>
+          <div class="spend-item">
+            <label>🛒 Grocery &amp; Supermarkets</label>
+            <div class="input-wrap">
+              <span>AED</span>
+              <input type="number" id="s-grocery" value="1500" min="0" step="100" />
+            </div>
+          </div>
+          <div class="spend-item">
+            <label>🏪 Local AED Retail &amp; Dining</label>
+            <div class="input-wrap">
+              <span>AED</span>
+              <input type="number" id="s-local" value="3000" min="0" step="100" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-title" style="margin-top:1.25rem;">Filters</div>
+
+        <div class="spend-item" style="margin-bottom:0.85rem;">
+          <label>Max Annual Fee (AED)</label>
+          <div class="input-wrap">
+            <span>AED</span>
+            <input type="number" id="f-maxfee" value="" min="0" step="100" placeholder="Any" />
+          </div>
+        </div>
+
+        <div class="spend-item" style="margin-bottom:0.85rem;">
+          <label>Your Monthly Salary (AED)</label>
+          <div class="input-wrap">
+            <span>AED</span>
+            <input type="number" id="f-salary" value="" min="0" step="1000" placeholder="Any" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:0.85rem;">
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.4rem;">Reward Type</div>
+          <div class="filter-row">
+            <button class="tag-btn active" data-filter="reward" data-val="all">All</button>
+            <button class="tag-btn" data-filter="reward" data-val="miles">Miles</button>
+            <button class="tag-btn" data-filter="reward" data-val="cashback">Cashback</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:0.85rem;">
+          <div class="filter-row">
+            <button class="tag-btn" data-filter="lounge" data-val="1">Lounge Access</button>
+            <button class="tag-btn" data-filter="sharia" data-val="1">Sharia Compliant</button>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">Find Best Cards</button>
+      </div>
+    </aside>
+
+    <!-- ── Right: Results ── -->
+    <main>
+      <div id="stats-section" style="display:none;">
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="val" id="stat-monthly">—</div>
+            <div class="lbl">Monthly Spend</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="stat-annual">—</div>
+            <div class="lbl">Annual Spend</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="stat-count">—</div>
+            <div class="lbl">Cards Compared</div>
+          </div>
+        </div>
+
+        <div id="best-cats" class="panel" style="margin-bottom:1rem;"></div>
+      </div>
+
+      <div id="cat-filter-row" style="display:none;" class="cat-chips">
+        <button class="cat-chip all" onclick="filterCat('all')">All Categories</button>
+        <button class="cat-chip fly" onclick="filterCat('flights')">✈ Best for Flights</button>
+        <button class="cat-chip hot" onclick="filterCat('hotels')">🏨 Best for Hotels</button>
+        <button class="cat-chip groc" onclick="filterCat('grocery')">🛒 Best for Grocery</button>
+        <button class="cat-chip loc" onclick="filterCat('local')">🏪 Best for Local</button>
+      </div>
+
+      <div id="results-area">
+        <div class="empty-state">
+          <div class="icon">💳</div>
+          <p>Enter your monthly spend on the left and click <strong>Find Best Cards</strong></p>
+          <p style="margin-top:0.5rem;">We'll rank all Dubai credit cards by your net annual reward value.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer>
+  Data sourced from publicly available bank information · Reward values are estimates based on typical redemption rates<br>
+  Always verify current rates, fees, and eligibility directly with the issuing bank before applying<br>
+  <strong style="color:var(--gold);">Dubai Credit Card Optimizer</strong> · Built for UAE residents
+</footer>
+
+<script>
+// ── Database (inline, mirrors JSON file) ─────────────────────────────────────
+const DB = {
+  cards: [
+    { id:"enbd_skywards_infinite", name:"Emirates Skywards Infinite", bank:"Emirates NBD", network:"Visa Infinite", annual_fee_aed:1500, min_salary_aed:30000, rewards:{ type:"miles", program:"Emirates Skywards", flights_per_aed:3.0, hotels_per_aed:1.5, grocery_per_aed:1.5, local_retail_per_aed:1.5 }, signup_bonus:{ miles:30000, condition:"Spend AED 4,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass Unlimited" }, key_benefits:["3 Skywards Miles per AED on Emirates tickets","Unlimited Priority Pass lounge access","Complimentary airport transfers","Valet parking","Global travel insurance"] },
+    { id:"enbd_skywards_signature", name:"Emirates Skywards Signature", bank:"Emirates NBD", network:"Visa Signature", annual_fee_aed:800, min_salary_aed:20000, rewards:{ type:"miles", program:"Emirates Skywards", flights_per_aed:2.5, hotels_per_aed:1.25, grocery_per_aed:1.25, local_retail_per_aed:1.25 }, signup_bonus:{ miles:15000, condition:"Spend AED 3,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass (6 visits/yr)" }, key_benefits:["2.5 Skywards Miles per AED on Emirates","6 Priority Pass lounge visits","Travel insurance"] },
+    { id:"enbd_skywards_gold", name:"Emirates Skywards Gold", bank:"Emirates NBD", network:"Visa", annual_fee_aed:400, min_salary_aed:5000, rewards:{ type:"miles", program:"Emirates Skywards", flights_per_aed:2.0, hotels_per_aed:1.0, grocery_per_aed:1.0, local_retail_per_aed:1.0 }, signup_bonus:{ miles:5000, condition:"Spend AED 1,500 in first 3 months" }, lounge_access:{ provided:false }, key_benefits:["2 Skywards Miles per AED on Emirates","Skywards tier miles"] },
+    { id:"adcb_etihad_world_elite", name:"ADCB Etihad Guest Visa Infinite", bank:"ADCB", network:"Visa Infinite", annual_fee_aed:2500, min_salary_aed:40000, rewards:{ type:"miles", program:"Etihad Guest", flights_per_aed:3.0, hotels_per_aed:2.0, grocery_per_aed:1.5, local_retail_per_aed:1.5 }, signup_bonus:{ miles:40000, condition:"Spend AED 8,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass + Etihad Lounge Unlimited" }, key_benefits:["3 Etihad Miles per AED on Etihad","Unlimited Priority Pass + Etihad lounge","Annual companion ticket","Global travel & medical insurance"] },
+    { id:"adcb_etihad_signature", name:"ADCB Etihad Guest Signature", bank:"ADCB", network:"Visa Signature", annual_fee_aed:1500, min_salary_aed:20000, rewards:{ type:"miles", program:"Etihad Guest", flights_per_aed:2.5, hotels_per_aed:1.5, grocery_per_aed:1.25, local_retail_per_aed:1.25 }, signup_bonus:{ miles:20000, condition:"Spend AED 5,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass (8 visits/yr)" }, key_benefits:["2.5 Etihad Miles per AED on Etihad","8 Priority Pass visits","Travel insurance"] },
+    { id:"adcb_touchpoints_infinite", name:"ADCB TouchPoints Infinite", bank:"ADCB", network:"Visa Infinite", annual_fee_aed:1000, min_salary_aed:30000, rewards:{ type:"points", program:"ADCB TouchPoints", flights_per_aed:3.0, hotels_per_aed:2.0, grocery_per_aed:2.0, local_retail_per_aed:2.0 }, signup_bonus:{ points:50000, condition:"Spend AED 5,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass Unlimited" }, key_benefits:["3 TouchPoints per AED on travel","2 TouchPoints per AED on all other spends","Unlimited Priority Pass","Transfer points to 10+ partners"] },
+    { id:"fab_miles_infinite", name:"FAB Infinite Credit Card", bank:"First Abu Dhabi Bank (FAB)", network:"Visa Infinite", annual_fee_aed:1575, min_salary_aed:30000, rewards:{ type:"miles", program:"FAB Miles", flights_per_aed:2.5, hotels_per_aed:2.0, grocery_per_aed:1.5, local_retail_per_aed:1.5 }, signup_bonus:{ miles:25000, condition:"Spend AED 5,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass Unlimited" }, key_benefits:["Miles transferable to 15+ partners","Unlimited lounge access","Comprehensive travel insurance","Valet parking & concierge"] },
+    { id:"fab_etihad_world_elite", name:"FAB Etihad Guest World Elite", bank:"First Abu Dhabi Bank (FAB)", network:"Mastercard World Elite", annual_fee_aed:2100, min_salary_aed:40000, rewards:{ type:"miles", program:"Etihad Guest", flights_per_aed:3.0, hotels_per_aed:2.0, grocery_per_aed:1.5, local_retail_per_aed:1.5 }, signup_bonus:{ miles:50000, condition:"Spend AED 8,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass + Etihad Lounge Unlimited" }, key_benefits:["50,000 welcome miles","Annual companion ticket","Unlimited lounge access","Global travel insurance"] },
+    { id:"fab_share_cashback", name:"FAB SHARE Credit Card", bank:"First Abu Dhabi Bank (FAB)", network:"Visa", annual_fee_aed:0, min_salary_aed:5000, rewards:{ type:"cashback", program:"FAB Cashback", flights_per_aed:0.01, hotels_per_aed:0.01, grocery_per_aed:0.05, local_retail_per_aed:0.02 }, signup_bonus:{ cashback_aed:200, condition:"Spend AED 1,500 in first month" }, lounge_access:{ provided:false }, key_benefits:["No annual fee","5% cashback on grocery","3% on online spends","2% on all other spends"] },
+    { id:"fab_world_elite", name:"FAB World Elite Mastercard", bank:"First Abu Dhabi Bank (FAB)", network:"Mastercard World Elite", annual_fee_aed:3150, min_salary_aed:50000, rewards:{ type:"miles", program:"FAB Miles", flights_per_aed:3.0, hotels_per_aed:2.5, grocery_per_aed:2.0, local_retail_per_aed:2.0 }, signup_bonus:{ miles:75000, condition:"Spend AED 12,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass Unlimited (2 guests)" }, key_benefits:["75,000 welcome miles","3x miles on all travel","Unlimited lounge with 2 guests","Annual bonus miles","Hotel status upgrades"] },
+    { id:"mashreq_smiles_world", name:"Mashreq Smiles World", bank:"Mashreq Bank", network:"Visa", annual_fee_aed:525, min_salary_aed:10000, rewards:{ type:"points", program:"Smiles Points", flights_per_aed:10.0, hotels_per_aed:8.0, grocery_per_aed:6.0, local_retail_per_aed:6.0 }, signup_bonus:{ points:20000, condition:"Spend AED 3,000 in first 3 months" }, lounge_access:{ provided:true, type:"Lounge Key (4 visits/yr)" }, key_benefits:["10x Smiles on travel","6x Smiles on grocery & retail","Redeem on Smiles app","4 lounge visits/year"] },
+    { id:"mashreq_cashback", name:"Mashreq Cashback Credit Card", bank:"Mashreq Bank", network:"Visa", annual_fee_aed:399, min_salary_aed:7000, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.01, hotels_per_aed:0.01, grocery_per_aed:0.05, local_retail_per_aed:0.02 }, signup_bonus:{ cashback_aed:300, condition:"Spend AED 2,000 in first month" }, lounge_access:{ provided:false }, key_benefits:["5% cashback on grocery/supermarkets","3% on online transactions","2% on all other spends","Auto-credit monthly"] },
+    { id:"mashreq_solitaire", name:"Mashreq Solitaire", bank:"Mashreq Bank", network:"Visa Infinite", annual_fee_aed:2625, min_salary_aed:50000, rewards:{ type:"points", program:"Mashreq Rewards", flights_per_aed:4.0, hotels_per_aed:3.0, grocery_per_aed:2.0, local_retail_per_aed:2.0 }, signup_bonus:{ points:75000, condition:"Spend AED 10,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass Unlimited" }, key_benefits:["4x points on travel","3x on dining & hotels","Unlimited Priority Pass","Dedicated relationship manager","Global medical insurance"] },
+    { id:"rakbank_titanium", name:"RAKBANK Titanium", bank:"RAKBANK", network:"Visa", annual_fee_aed:200, min_salary_aed:5000, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.01, hotels_per_aed:0.01, grocery_per_aed:0.05, local_retail_per_aed:0.02 }, signup_bonus:{ cashback_aed:100, condition:"First purchase within 60 days" }, lounge_access:{ provided:false }, key_benefits:["5% cashback on grocery","2% on all spends","Low annual fee"] },
+    { id:"rakbank_world", name:"RAKBANK World Credit Card", bank:"RAKBANK", network:"Mastercard World", annual_fee_aed:750, min_salary_aed:15000, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.02, hotels_per_aed:0.02, grocery_per_aed:0.05, local_retail_per_aed:0.02 }, signup_bonus:{ cashback_aed:300, condition:"Spend AED 3,000 in first 3 months" }, lounge_access:{ provided:true, type:"Lounge Key (4 visits/yr)" }, key_benefits:["5% on grocery","4% on international spends","4 lounge visits","Travel insurance"] },
+    { id:"hsbc_cashback", name:"HSBC Cashback Credit Card", bank:"HSBC UAE", network:"Visa", annual_fee_aed:299, min_salary_aed:5000, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.01, hotels_per_aed:0.01, grocery_per_aed:0.05, local_retail_per_aed:0.015 }, signup_bonus:{ cashback_aed:150, condition:"Spend AED 1,500 in first month" }, lounge_access:{ provided:false }, key_benefits:["5% cashback on grocery","1.5% unlimited on all other spends"] },
+    { id:"hsbc_premier", name:"HSBC Premier Credit Card", bank:"HSBC UAE", network:"Visa Infinite", annual_fee_aed:0, min_salary_aed:40000, rewards:{ type:"points", program:"HSBC Points", flights_per_aed:3.0, hotels_per_aed:2.0, grocery_per_aed:1.5, local_retail_per_aed:1.5 }, signup_bonus:{ points:50000, condition:"Premier account + spend AED 5,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass Unlimited" }, key_benefits:["No annual fee (Premier account)","3x points on travel","Unlimited Priority Pass","Transfer to 10+ programs","Worldwide emergency assistance"] },
+    { id:"sc_infinite", name:"Standard Chartered Visa Infinite", bank:"Standard Chartered UAE", network:"Visa Infinite", annual_fee_aed:1050, min_salary_aed:30000, rewards:{ type:"miles", program:"SC Rewards 360", flights_per_aed:2.0, hotels_per_aed:2.0, grocery_per_aed:1.5, local_retail_per_aed:1.5 }, signup_bonus:{ miles:25000, condition:"Spend AED 4,000 in first 2 months" }, lounge_access:{ provided:true, type:"Priority Pass (6 visits/yr)" }, key_benefits:["Transfer to 30+ partners incl. Emirates & Etihad","6 Priority Pass visits","Global travel insurance","Hotel privileges worldwide"] },
+    { id:"sc_manhattan", name:"SC Manhattan Credit Card", bank:"Standard Chartered UAE", network:"Mastercard", annual_fee_aed:300, min_salary_aed:8000, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.01, hotels_per_aed:0.01, grocery_per_aed:0.05, local_retail_per_aed:0.015 }, signup_bonus:{ cashback_aed:200, condition:"Spend AED 2,000 in first month" }, lounge_access:{ provided:false }, key_benefits:["5% cashback on grocery","1.5% on all other spends","Instant monthly cashback"] },
+    { id:"citi_premiermiles", name:"Citi PremierMiles Credit Card", bank:"Citibank UAE", network:"Visa", annual_fee_aed:600, min_salary_aed:8000, rewards:{ type:"miles", program:"Citi Miles", flights_per_aed:3.0, hotels_per_aed:3.0, grocery_per_aed:1.0, local_retail_per_aed:1.0 }, signup_bonus:{ miles:15000, condition:"Spend AED 3,000 in first 3 months" }, lounge_access:{ provided:true, type:"Priority Pass (2 visits/yr)" }, key_benefits:["3x miles on travel & hotels","Miles never expire","Transfer to 15+ airline programs","Travel insurance"] },
+    { id:"citi_cashback", name:"Citi Cashback Credit Card", bank:"Citibank UAE", network:"Visa", annual_fee_aed:500, min_salary_aed:8000, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.015, hotels_per_aed:0.015, grocery_per_aed:0.05, local_retail_per_aed:0.02 }, signup_bonus:{ cashback_aed:250, condition:"Spend AED 2,000 in first month" }, lounge_access:{ provided:false }, key_benefits:["5% on grocery","3% on online spends","2% on all other spends"] },
+    { id:"dib_world_miles", name:"DIB World Miles Credit Card", bank:"Dubai Islamic Bank (DIB)", network:"Visa", annual_fee_aed:500, min_salary_aed:10000, sharia_compliant:true, rewards:{ type:"miles", program:"ADIB Miles", flights_per_aed:2.5, hotels_per_aed:1.5, grocery_per_aed:1.0, local_retail_per_aed:1.0 }, signup_bonus:{ miles:12000, condition:"Spend AED 3,000 in first 3 months" }, lounge_access:{ provided:true, type:"Lounge Key (4 visits/yr)" }, key_benefits:["Sharia-compliant","2.5x miles on flights","4 lounge visits","Travel insurance"] },
+    { id:"dib_etihad_signature", name:"DIB Etihad Guest Visa Signature", bank:"Dubai Islamic Bank (DIB)", network:"Visa Signature", annual_fee_aed:1200, min_salary_aed:20000, sharia_compliant:true, rewards:{ type:"miles", program:"Etihad Guest", flights_per_aed:2.5, hotels_per_aed:1.5, grocery_per_aed:1.25, local_retail_per_aed:1.25 }, signup_bonus:{ miles:15000, condition:"Spend AED 4,000 in first 3 months" }, lounge_access:{ provided:true, type:"Etihad Lounge + Lounge Key (6 visits)" }, key_benefits:["Sharia-compliant","Etihad lounge access","2.5x Etihad Miles on flights","Travel insurance"] },
+    { id:"adib_traveller", name:"ADIB Traveller Credit Card", bank:"Abu Dhabi Islamic Bank (ADIB)", network:"Visa", annual_fee_aed:500, min_salary_aed:8000, sharia_compliant:true, rewards:{ type:"miles", program:"ADIB Miles", flights_per_aed:2.0, hotels_per_aed:2.0, grocery_per_aed:1.0, local_retail_per_aed:1.0 }, signup_bonus:{ miles:10000, condition:"Spend AED 3,000 in first 3 months" }, lounge_access:{ provided:true, type:"Lounge Key (4 visits/yr)" }, key_benefits:["Sharia-compliant","2x miles on flights & hotels","4 lounge visits","Travel insurance"] },
+    { id:"liv_credit_card", name:"Liv. Credit Card", bank:"Emirates NBD (Liv.)", network:"Visa", annual_fee_aed:0, min_salary_aed:3000, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.005, hotels_per_aed:0.005, grocery_per_aed:0.01, local_retail_per_aed:0.01 }, signup_bonus:null, lounge_access:{ provided:false }, key_benefits:["No annual fee","1% cashback on all spends","Digital-first banking"] },
+    { id:"wio_everyday", name:"Wio Everyday Credit Card", bank:"Wio Bank", network:"Visa", annual_fee_aed:0, min_salary_aed:0, rewards:{ type:"cashback", program:"Cashback", flights_per_aed:0.005, hotels_per_aed:0.005, grocery_per_aed:0.03, local_retail_per_aed:0.01 }, signup_bonus:null, lounge_access:{ provided:false }, key_benefits:["No annual fee","No minimum salary","3% on grocery","Digital banking"] },
+    { id:"enbd_lulu_titanium", name:"Lulu Emirates NBD Titanium", bank:"Emirates NBD", network:"Mastercard", annual_fee_aed:200, min_salary_aed:5000, rewards:{ type:"points", program:"Lulu Points", flights_per_aed:0, hotels_per_aed:0, grocery_per_aed:5.0, local_retail_per_aed:2.0 }, signup_bonus:{ points:1000, condition:"First purchase at Lulu" }, lounge_access:{ provided:false }, key_benefits:["5x Lulu Points at Lulu Hypermarket","Exclusive Lulu discounts","Easy in-store redemption"] },
+  ],
+  redemption_values: {
+    "Emirates Skywards": 0.012,
+    "Etihad Guest":      0.010,
+    "Citi Miles":        0.013,
+    "FAB Miles":         0.011,
+    "ADCB TouchPoints":  0.007,
+    "SC Rewards 360":    0.010,
+    "HSBC Points":       0.008,
+    "Smiles Points":     0.005,
+    "Mashreq Rewards":   0.006,
+    "Lulu Points":       0.004,
+    "ADIB Miles":        0.010,
+    "Cashback":          1.0,
+  }
+};
+
+const USD_TO_AED = 3.67;
+
+// ── Core calculation ──────────────────────────────────────────────────────────
+function rewardValueAED(card, spend) {
+  const r = card.rewards;
+  const usdPerUnit = DB.redemption_values[r.program] || 0.008;
+  const aedPerUnit = r.type === "cashback" ? 1.0 : (usdPerUnit * USD_TO_AED);
+
+  const cats = {
+    flights: (spend.flights || 0) * (r.flights_per_aed || 0),
+    hotels:  (spend.hotels  || 0) * (r.hotels_per_aed  || 0),
+    grocery: (spend.grocery || 0) * (r.grocery_per_aed || 0),
+    local:   (spend.local   || 0) * (r.local_retail_per_aed || 0),
+  };
+
+  const breakdown = {};
+  let total = 0;
+  for (const [k, earned] of Object.entries(cats)) {
+    breakdown[k] = +(earned * aedPerUnit).toFixed(2);
+    total += breakdown[k];
+  }
+  breakdown.totalMonthly = +total.toFixed(2);
+  breakdown.annualRewards = +(total * 12).toFixed(2);
+  breakdown.annualFee = card.annual_fee_aed;
+  breakdown.netAnnual = +(total * 12 - card.annual_fee_aed).toFixed(2);
+  return breakdown;
+}
+
+function aed(v) { return "AED " + Math.abs(v).toLocaleString("en-AE", {maximumFractionDigits:0}); }
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let currentResults = [];
+let currentCatFilter = "all";
+
+// ── Filter buttons ────────────────────────────────────────────────────────────
+document.querySelectorAll(".tag-btn[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const group = btn.dataset.filter;
+    if (group === "reward") {
+      document.querySelectorAll(".tag-btn[data-filter='reward']").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    } else {
+      btn.classList.toggle("active");
+    }
+  });
+});
+
+function getFilters() {
+  const f = {};
+  const maxFee = document.getElementById("f-maxfee").value;
+  const salary = document.getElementById("f-salary").value;
+  if (maxFee) f.maxFee = +maxFee;
+  if (salary) f.salary = +salary;
+
+  const rewardActive = document.querySelector(".tag-btn[data-filter='reward'].active");
+  if (rewardActive) f.reward = rewardActive.dataset.val;
+
+  const lounge = document.querySelector(".tag-btn[data-filter='lounge'].active");
+  if (lounge) f.lounge = true;
+
+  const sharia = document.querySelector(".tag-btn[data-filter='sharia'].active");
+  if (sharia) f.sharia = true;
+
+  return f;
+}
+
+function passesFilter(card, f, spend) {
+  if (f.maxFee !== undefined && card.annual_fee_aed > f.maxFee) return false;
+  if (f.salary !== undefined && card.min_salary_aed > f.salary) return false;
+  if (f.lounge && !card.lounge_access.provided) return false;
+  if (f.sharia && !card.sharia_compliant) return false;
+  if (f.reward === "miles" && card.rewards.type === "cashback") return false;
+  if (f.reward === "cashback" && card.rewards.type !== "cashback") return false;
+  return true;
+}
+
+// ── Main calculate ────────────────────────────────────────────────────────────
+function calculate() {
+  const spend = {
+    flights: +document.getElementById("s-flights").value || 0,
+    hotels:  +document.getElementById("s-hotels").value  || 0,
+    grocery: +document.getElementById("s-grocery").value || 0,
+    local:   +document.getElementById("s-local").value   || 0,
+  };
+
+  const f = getFilters();
+  const results = [];
+
+  for (const card of DB.cards) {
+    if (!passesFilter(card, f, spend)) continue;
+    const val = rewardValueAED(card, spend);
+    results.push({ card, val, score: val.netAnnual });
+  }
+  results.sort((a, b) => b.score - a.score);
+  currentResults = results;
+  currentCatFilter = "all";
+
+  const total = Object.values(spend).reduce((a,b) => a+b, 0);
+  document.getElementById("stat-monthly").textContent = aed(total);
+  document.getElementById("stat-annual").textContent  = aed(total * 12);
+  document.getElementById("stat-count").textContent   = results.length;
+  document.getElementById("stats-section").style.display = "block";
+  document.getElementById("cat-filter-row").style.display = "flex";
+
+  renderBestCats(spend);
+  renderCards(results, spend);
+}
+
+// ── Best per category ─────────────────────────────────────────────────────────
+function renderBestCats(spend) {
+  const categories = [
+    { key:"flights", label:"✈ Flights",  rateKey:"flights_per_aed",       color:"var(--purple)" },
+    { key:"hotels",  label:"🏨 Hotels",   rateKey:"hotels_per_aed",        color:"var(--orange)" },
+    { key:"grocery", label:"🛒 Grocery",  rateKey:"grocery_per_aed",       color:"var(--green)"  },
+    { key:"local",   label:"🏪 Local AED",rateKey:"local_retail_per_aed",  color:"var(--gold)"   },
+  ];
+
+  let html = `<div class="panel-title">Best Card Per Category</div><div class="best-grid">`;
+  for (const cat of categories) {
+    const spendVal = spend[cat.key] || 0;
+    if (!spendVal) continue;
+    let best = null, bestAed = -1;
+    for (const card of DB.cards) {
+      const r = card.rewards;
+      const usdPU = DB.redemption_values[r.program] || 0.008;
+      const aedPU = r.type === "cashback" ? 1.0 : (usdPU * USD_TO_AED);
+      const v = spendVal * (r[cat.rateKey] || 0) * aedPU;
+      if (v > bestAed) { bestAed = v; best = card; }
+    }
+    if (!best) continue;
+    html += `<div class="best-cat" style="border-color:${cat.color}33;">
+      <div class="cat-name" style="color:${cat.color}">${cat.label}</div>
+      <div class="card-n">${best.name}</div>
+      <div class="cat-earn">${aed(bestAed)} / month</div>
+    </div>`;
+  }
+  html += `</div>`;
+  document.getElementById("best-cats").innerHTML = html;
+}
+
+// ── Render cards ──────────────────────────────────────────────────────────────
+function filterCat(cat) {
+  currentCatFilter = cat;
+  const spend = {
+    flights: +document.getElementById("s-flights").value || 0,
+    hotels:  +document.getElementById("s-hotels").value  || 0,
+    grocery: +document.getElementById("s-grocery").value || 0,
+    local:   +document.getElementById("s-local").value   || 0,
+  };
+
+  let results = [...currentResults];
+  if (cat !== "all") {
+    const rateKey = { flights:"flights_per_aed", hotels:"hotels_per_aed", grocery:"grocery_per_aed", local:"local_retail_per_aed" }[cat];
+    const spendKey = { flights:"flights", hotels:"hotels", grocery:"grocery", local:"local" }[cat];
+    const usdPU = c => DB.redemption_values[c.rewards.program] || 0.008;
+    const aedPU = c => c.rewards.type === "cashback" ? 1.0 : (usdPU(c) * USD_TO_AED);
+    const catVal = c => (spend[spendKey] || 0) * (c.rewards[rateKey] || 0) * aedPU(c);
+    results.sort((a, b) => catVal(b.card) - catVal(a.card));
+  }
+
+  renderCards(results, spend);
+}
+
+function signupBonusHtml(sb) {
+  if (!sb) return "";
+  let label = "";
+  if (sb.miles)        label = `${sb.miles.toLocaleString()} bonus miles`;
+  else if (sb.points)  label = `${sb.points.toLocaleString()} bonus points`;
+  else if (sb.cashback_aed) label = `AED ${sb.cashback_aed} cashback`;
+  return `<div class="signup-box">
+    <div class="label">Sign-up Bonus: ${label}</div>
+    <div style="color:var(--muted);font-size:0.75rem">${sb.condition}</div>
+  </div>`;
+}
+
+function renderCards(results, spend) {
+  const area = document.getElementById("results-area");
+  if (!results.length) {
+    area.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>No cards match your filters. Try relaxing the criteria.</p></div>`;
+    return;
+  }
+
+  const maxMonthly = Math.max(...results.map(r => r.val.totalMonthly), 0.01);
+  let html = "";
+
+  results.forEach((entry, i) => {
+    const { card, val } = entry;
+    const rankClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
+    const netClass  = val.netAnnual < 0 ? "negative" : "";
+    const rType     = card.rewards.type;
+    const pillType  = rType === "cashback" ? "cashback" : rType === "points" ? "points" : "miles";
+
+    const bars = [
+      { cls:"fly",  label:"Flights", v: val.flights },
+      { cls:"hot",  label:"Hotels",  v: val.hotels  },
+      { cls:"groc", label:"Grocery", v: val.grocery  },
+      { cls:"loc",  label:"Local",   v: val.local    },
+    ].filter(b => b.v > 0);
+
+    const barHtml = bars.map(b => {
+      const pct = Math.round(b.v / maxMonthly * 100);
+      return `<div class="bar-row">
+        <div class="bar-label">${b.label}</div>
+        <div class="bar-track"><div class="bar-fill ${b.cls}" style="width:${pct}%"></div></div>
+        <div class="bar-val">${aed(b.v)}/mo</div>
+      </div>`;
+    }).join("");
+
+    const pillsHtml = [
+      `<span class="pill ${pillType}">${rType}</span>`,
+      card.lounge_access.provided ? `<span class="pill lounge">Lounge</span>` : "",
+      card.sharia_compliant ? `<span class="pill islamic">Islamic</span>` : "",
+      card.annual_fee_aed === 0 ? `<span class="pill nofee">No Fee</span>` : "",
+    ].join("");
+
+    const benefitsHtml = card.key_benefits
+      ? `<div class="benefits-list"><ul>${card.key_benefits.map(b => `<li>${b}</li>`).join("")}</ul></div>` : "";
+
+    html += `
+    <div class="card-result" id="card-${card.id}" onclick="toggleExpand('${card.id}')">
+      <div class="card-header">
+        <div class="card-rank ${rankClass}">${i+1}</div>
+        <div class="card-info">
+          <div class="card-name">${card.name}</div>
+          <div class="card-bank">${card.bank} · ${card.network}</div>
+          <div class="card-meta">${pillsHtml}</div>
+        </div>
+        <div class="card-value-col">
+          <div class="net-val ${netClass}">${val.netAnnual >= 0 ? "+" : "-"}${aed(val.netAnnual)}</div>
+          <div class="net-lbl">net / year</div>
+        </div>
+      </div>
+
+      <div class="bars-section">${barHtml || "<p style='color:var(--muted);font-size:.8rem'>No rewards for this spend mix</p>"}</div>
+      ${benefitsHtml}
+      ${signupBonusHtml(card.signup_bonus)}
+
+      <div class="expand-row">
+        <span>Annual fee: ${card.annual_fee_aed === 0 ? "Free" : aed(card.annual_fee_aed)} · Rewards: ${aed(val.annualRewards)}/yr · Min salary: ${aed(card.min_salary_aed)}/mo</span>
+        <span style="color:var(--gold)">▼ expand</span>
+      </div>
+    </div>`;
+  });
+
+  area.innerHTML = html;
+}
+
+function toggleExpand(id) {
+  const el = document.getElementById(`card-${id}`);
+  el.classList.toggle("expanded");
+}
+
+// ── Auto-run on load ──────────────────────────────────────────────────────────
+window.addEventListener("DOMContentLoaded", calculate);
+["s-flights","s-hotels","s-grocery","s-local"].forEach(id => {
+  document.getElementById(id).addEventListener("change", calculate);
+});
+</script>
+</body>
+</html>

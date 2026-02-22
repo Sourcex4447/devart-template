@@ -1,0 +1,1206 @@
+{
+  "metadata": {
+    "title": "Dubai Credit Card Database",
+    "description": "Comprehensive database of credit cards available in UAE/Dubai, optimised for flights, hotels, grocery and local AED spends",
+    "last_updated": "2026-02",
+    "currency": "AED",
+    "note": "Reward rates are approximate and subject to change. Always verify with the issuing bank."
+  },
+  "cards": [
+    {
+      "id": "enbd_skywards_infinite",
+      "name": "Emirates Skywards Infinite Credit Card",
+      "bank": "Emirates NBD",
+      "network": "Visa Infinite",
+      "annual_fee_aed": 1500,
+      "min_salary_aed": 30000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Emirates Skywards",
+        "flights_per_aed": 3.0,
+        "hotels_per_aed": 1.5,
+        "grocery_per_aed": 1.5,
+        "local_retail_per_aed": 1.5,
+        "international_per_aed": 3.0,
+        "online_per_aed": 1.5,
+        "unit": "Skywards Miles"
+      },
+      "signup_bonus": {
+        "miles": 30000,
+        "condition": "Spend AED 4,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": "Unlimited",
+        "guests": 1
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["flights", "travel", "international_spends"],
+      "key_benefits": [
+        "3 Skywards Miles per AED on Emirates tickets",
+        "Unlimited Priority Pass lounge access",
+        "Complimentary airport transfers",
+        "Valet parking",
+        "Global travel insurance",
+        "Complimentary chauffeur service"
+      ],
+      "tags": ["premium", "travel", "miles", "emirates"],
+      "url": "https://www.emiratesnbd.com/en/cards/credit-cards/emirates-skywards-credit-cards/emirates-skywards-infinite-credit-card"
+    },
+    {
+      "id": "enbd_skywards_signature",
+      "name": "Emirates Skywards Signature Credit Card",
+      "bank": "Emirates NBD",
+      "network": "Visa Signature",
+      "annual_fee_aed": 800,
+      "min_salary_aed": 20000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Emirates Skywards",
+        "flights_per_aed": 2.5,
+        "hotels_per_aed": 1.25,
+        "grocery_per_aed": 1.25,
+        "local_retail_per_aed": 1.25,
+        "international_per_aed": 2.5,
+        "online_per_aed": 1.25,
+        "unit": "Skywards Miles"
+      },
+      "signup_bonus": {
+        "miles": 15000,
+        "condition": "Spend AED 3,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": 6,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["flights", "travel"],
+      "key_benefits": [
+        "2.5 Skywards Miles per AED on Emirates tickets",
+        "6 complimentary Priority Pass lounge visits",
+        "Travel insurance",
+        "Skywards tier miles"
+      ],
+      "tags": ["travel", "miles", "emirates", "mid-tier"],
+      "url": "https://www.emiratesnbd.com/en/cards/credit-cards/emirates-skywards-credit-cards"
+    },
+    {
+      "id": "enbd_skywards_gold",
+      "name": "Emirates Skywards Gold Credit Card",
+      "bank": "Emirates NBD",
+      "network": "Visa",
+      "annual_fee_aed": 400,
+      "min_salary_aed": 5000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Emirates Skywards",
+        "flights_per_aed": 2.0,
+        "hotels_per_aed": 1.0,
+        "grocery_per_aed": 1.0,
+        "local_retail_per_aed": 1.0,
+        "international_per_aed": 2.0,
+        "online_per_aed": 1.0,
+        "unit": "Skywards Miles"
+      },
+      "signup_bonus": {
+        "miles": 5000,
+        "condition": "Spend AED 1,500 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["flights", "entry_level_miles"],
+      "key_benefits": [
+        "2 Skywards Miles per AED on Emirates tickets",
+        "Skywards tier miles"
+      ],
+      "tags": ["entry-level", "miles", "emirates"],
+      "url": "https://www.emiratesnbd.com/en/cards/credit-cards/emirates-skywards-credit-cards"
+    },
+    {
+      "id": "adcb_etihad_world_elite",
+      "name": "ADCB Etihad Guest Visa Infinite Credit Card",
+      "bank": "ADCB",
+      "network": "Visa Infinite",
+      "annual_fee_aed": 2500,
+      "min_salary_aed": 40000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Etihad Guest",
+        "flights_per_aed": 3.0,
+        "hotels_per_aed": 2.0,
+        "grocery_per_aed": 1.5,
+        "local_retail_per_aed": 1.5,
+        "international_per_aed": 3.0,
+        "online_per_aed": 2.0,
+        "unit": "Etihad Guest Miles"
+      },
+      "signup_bonus": {
+        "miles": 40000,
+        "condition": "Spend AED 8,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass + Etihad Lounge",
+        "visits_per_year": "Unlimited",
+        "guests": 1
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["flights", "etihad_travel", "premium_travel"],
+      "key_benefits": [
+        "3 Etihad Guest Miles per AED on Etihad tickets",
+        "Unlimited Priority Pass lounge access",
+        "Etihad lounge access",
+        "Complimentary golf",
+        "Luxury hotel upgrades",
+        "Global travel & medical insurance",
+        "Companion ticket"
+      ],
+      "tags": ["premium", "travel", "miles", "etihad"],
+      "url": "https://www.adcb.com/en/personal/cards/credit-cards/etihad-guest-visa-infinite-credit-card"
+    },
+    {
+      "id": "adcb_etihad_signature",
+      "name": "ADCB Etihad Guest Signature Credit Card",
+      "bank": "ADCB",
+      "network": "Visa Signature",
+      "annual_fee_aed": 1500,
+      "min_salary_aed": 20000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Etihad Guest",
+        "flights_per_aed": 2.5,
+        "hotels_per_aed": 1.5,
+        "grocery_per_aed": 1.25,
+        "local_retail_per_aed": 1.25,
+        "international_per_aed": 2.5,
+        "online_per_aed": 1.5,
+        "unit": "Etihad Guest Miles"
+      },
+      "signup_bonus": {
+        "miles": 20000,
+        "condition": "Spend AED 5,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": 8,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["flights", "etihad_travel"],
+      "key_benefits": [
+        "2.5 Etihad Guest Miles per AED on Etihad tickets",
+        "8 Priority Pass lounge visits",
+        "Travel insurance"
+      ],
+      "tags": ["travel", "miles", "etihad", "mid-tier"],
+      "url": "https://www.adcb.com/en/personal/cards/credit-cards/"
+    },
+    {
+      "id": "adcb_touchpoints_infinite",
+      "name": "ADCB TouchPoints Infinite Credit Card",
+      "bank": "ADCB",
+      "network": "Visa Infinite",
+      "annual_fee_aed": 1000,
+      "min_salary_aed": 30000,
+      "currency": "AED",
+      "rewards": {
+        "type": "points",
+        "program": "ADCB TouchPoints",
+        "flights_per_aed": 3.0,
+        "hotels_per_aed": 2.0,
+        "grocery_per_aed": 2.0,
+        "local_retail_per_aed": 2.0,
+        "international_per_aed": 3.0,
+        "online_per_aed": 2.0,
+        "unit": "TouchPoints",
+        "redemption_note": "1 TouchPoint = 0.25 fils cashback or transfer to airline/hotel partners"
+      },
+      "signup_bonus": {
+        "points": 50000,
+        "condition": "Spend AED 5,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": "Unlimited",
+        "guests": 1
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["all_categories", "flexible_rewards"],
+      "key_benefits": [
+        "3 TouchPoints per AED on travel",
+        "2 TouchPoints per AED on all other spends",
+        "Unlimited Priority Pass lounge access",
+        "Transfer points to 10+ airline/hotel partners",
+        "Global travel insurance"
+      ],
+      "tags": ["premium", "points", "flexible", "all-rounder"],
+      "url": "https://www.adcb.com/en/personal/cards/credit-cards/touchpoints-infinite-credit-card"
+    },
+    {
+      "id": "fab_miles_infinite",
+      "name": "FAB Infinite Credit Card",
+      "bank": "First Abu Dhabi Bank (FAB)",
+      "network": "Visa Infinite",
+      "annual_fee_aed": 1575,
+      "min_salary_aed": 30000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "FAB Miles",
+        "flights_per_aed": 2.5,
+        "hotels_per_aed": 2.0,
+        "grocery_per_aed": 1.5,
+        "local_retail_per_aed": 1.5,
+        "international_per_aed": 2.5,
+        "online_per_aed": 1.5,
+        "unit": "FAB Miles",
+        "redemption_note": "Transfer to 15+ airline and hotel partners"
+      },
+      "signup_bonus": {
+        "miles": 25000,
+        "condition": "Spend AED 5,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": "Unlimited",
+        "guests": 1
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["travel", "flexible_miles", "all_categories"],
+      "key_benefits": [
+        "Flexible miles transferable to 15+ partners",
+        "Unlimited lounge access",
+        "Comprehensive travel insurance",
+        "Complimentary valet parking",
+        "Concierge service"
+      ],
+      "tags": ["premium", "miles", "flexible", "travel"],
+      "url": "https://www.bankfab.com/en-ae/personal/credit-cards/infinite-credit-card"
+    },
+    {
+      "id": "fab_etihad_world_elite",
+      "name": "FAB Etihad Guest World Elite Mastercard",
+      "bank": "First Abu Dhabi Bank (FAB)",
+      "network": "Mastercard World Elite",
+      "annual_fee_aed": 2100,
+      "min_salary_aed": 40000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Etihad Guest",
+        "flights_per_aed": 3.0,
+        "hotels_per_aed": 2.0,
+        "grocery_per_aed": 1.5,
+        "local_retail_per_aed": 1.5,
+        "international_per_aed": 3.0,
+        "online_per_aed": 2.0,
+        "unit": "Etihad Guest Miles"
+      },
+      "signup_bonus": {
+        "miles": 50000,
+        "condition": "Spend AED 8,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass + Etihad Lounge",
+        "visits_per_year": "Unlimited",
+        "guests": 1
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["flights", "etihad_travel", "premium"],
+      "key_benefits": [
+        "50,000 welcome miles",
+        "Unlimited lounge access including Etihad lounges",
+        "Annual companion ticket",
+        "Tier miles acceleration",
+        "Global travel insurance"
+      ],
+      "tags": ["premium", "miles", "etihad", "travel"],
+      "url": "https://www.bankfab.com/en-ae/personal/credit-cards/etihad-guest-mastercard-world-elite"
+    },
+    {
+      "id": "fab_share_cashback",
+      "name": "FAB SHARE Credit Card",
+      "bank": "First Abu Dhabi Bank (FAB)",
+      "network": "Visa",
+      "annual_fee_aed": 0,
+      "min_salary_aed": 5000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "FAB SHARE Cashback",
+        "flights_per_aed": 0.01,
+        "hotels_per_aed": 0.01,
+        "grocery_per_aed": 0.05,
+        "local_retail_per_aed": 0.02,
+        "international_per_aed": 0.01,
+        "online_per_aed": 0.03,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "5% cashback on grocery (capped)",
+        "online_note": "3% on online spends"
+      },
+      "signup_bonus": {
+        "cashback_aed": 200,
+        "condition": "Spend AED 1,500 in first month"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "best_for": ["grocery", "online_shopping", "no_fee"],
+      "key_benefits": [
+        "No annual fee",
+        "5% cashback on grocery",
+        "3% cashback on online spends",
+        "Easy cashback redemption"
+      ],
+      "tags": ["no-fee", "cashback", "grocery", "entry-level"],
+      "url": "https://www.bankfab.com/en-ae/personal/credit-cards/share-credit-card"
+    },
+    {
+      "id": "mashreq_smiles_world",
+      "name": "Mashreq Smiles World Credit Card",
+      "bank": "Mashreq Bank",
+      "network": "Visa",
+      "annual_fee_aed": 525,
+      "min_salary_aed": 10000,
+      "currency": "AED",
+      "rewards": {
+        "type": "points",
+        "program": "Smiles",
+        "flights_per_aed": 10.0,
+        "hotels_per_aed": 8.0,
+        "grocery_per_aed": 6.0,
+        "local_retail_per_aed": 6.0,
+        "international_per_aed": 10.0,
+        "online_per_aed": 8.0,
+        "unit": "Smiles Points",
+        "redemption_note": "Redeem for flights, hotels, products via Smiles app"
+      },
+      "signup_bonus": {
+        "points": 20000,
+        "condition": "Spend AED 3,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Lounge Key",
+        "visits_per_year": 4,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["grocery", "travel", "lifestyle"],
+      "key_benefits": [
+        "10x Smiles on travel",
+        "6x Smiles on grocery & retail",
+        "Redeem on Smiles app (flights, hotels, food)",
+        "4 lounge visits per year"
+      ],
+      "tags": ["mid-tier", "points", "smiles", "lifestyle"],
+      "url": "https://www.mashreqbank.com/uae/en/personal/cards/credit-cards/smiles-credit-card"
+    },
+    {
+      "id": "mashreq_cashback",
+      "name": "Mashreq Cashback Credit Card",
+      "bank": "Mashreq Bank",
+      "network": "Visa",
+      "annual_fee_aed": 399,
+      "min_salary_aed": 7000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Cashback",
+        "flights_per_aed": 0.01,
+        "hotels_per_aed": 0.01,
+        "grocery_per_aed": 0.05,
+        "local_retail_per_aed": 0.02,
+        "international_per_aed": 0.02,
+        "online_per_aed": 0.03,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "5% cashback on supermarkets (capped at AED 200/month)",
+        "online_note": "3% on online transactions"
+      },
+      "signup_bonus": {
+        "cashback_aed": 300,
+        "condition": "Spend AED 2,000 in first month"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "best_for": ["grocery", "online_shopping", "cashback"],
+      "key_benefits": [
+        "5% cashback on grocery/supermarkets",
+        "3% on online shopping",
+        "2% on all other spends",
+        "Auto-credit cashback monthly"
+      ],
+      "tags": ["cashback", "grocery", "online", "mid-tier"],
+      "url": "https://www.mashreqbank.com/uae/en/personal/cards/credit-cards/cashback-credit-card"
+    },
+    {
+      "id": "mashreq_solitaire",
+      "name": "Mashreq Solitaire Credit Card",
+      "bank": "Mashreq Bank",
+      "network": "Visa Infinite",
+      "annual_fee_aed": 2625,
+      "min_salary_aed": 50000,
+      "currency": "AED",
+      "rewards": {
+        "type": "points",
+        "program": "Mashreq Rewards",
+        "flights_per_aed": 4.0,
+        "hotels_per_aed": 3.0,
+        "grocery_per_aed": 2.0,
+        "local_retail_per_aed": 2.0,
+        "international_per_aed": 4.0,
+        "online_per_aed": 3.0,
+        "unit": "Rewards Points"
+      },
+      "signup_bonus": {
+        "points": 75000,
+        "condition": "Spend AED 10,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": "Unlimited",
+        "guests": 1
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["premium_travel", "high_spenders"],
+      "key_benefits": [
+        "4x points on travel",
+        "Unlimited Priority Pass lounge access",
+        "Dedicated relationship manager",
+        "Global medical insurance",
+        "Complimentary valet & meet-and-greet"
+      ],
+      "tags": ["ultra-premium", "points", "travel", "high-net-worth"],
+      "url": "https://www.mashreqbank.com/uae/en/personal/cards/credit-cards/solitaire-credit-card"
+    },
+    {
+      "id": "rakbank_titanium",
+      "name": "RAKBANK Titanium Credit Card",
+      "bank": "RAKBANK",
+      "network": "Visa",
+      "annual_fee_aed": 200,
+      "min_salary_aed": 5000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Cashback",
+        "flights_per_aed": 0.01,
+        "hotels_per_aed": 0.01,
+        "grocery_per_aed": 0.05,
+        "local_retail_per_aed": 0.02,
+        "international_per_aed": 0.02,
+        "online_per_aed": 0.03,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "5% on grocery (capped at AED 100/month)"
+      },
+      "signup_bonus": {
+        "cashback_aed": 100,
+        "condition": "First purchase within 60 days"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "best_for": ["grocery", "cashback", "entry_level"],
+      "key_benefits": [
+        "5% cashback on grocery",
+        "Low annual fee",
+        "2% cashback on all spends"
+      ],
+      "tags": ["entry-level", "cashback", "grocery"],
+      "url": "https://www.rakbank.ae/wps/portal/retail-banking/cards/credit-cards"
+    },
+    {
+      "id": "rakbank_world",
+      "name": "RAKBANK World Credit Card",
+      "bank": "RAKBANK",
+      "network": "Mastercard World",
+      "annual_fee_aed": 750,
+      "min_salary_aed": 15000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Cashback",
+        "flights_per_aed": 0.02,
+        "hotels_per_aed": 0.02,
+        "grocery_per_aed": 0.05,
+        "local_retail_per_aed": 0.02,
+        "international_per_aed": 0.04,
+        "online_per_aed": 0.04,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "5% on grocery (capped AED 200/month)",
+        "international_note": "4% on international spends"
+      },
+      "signup_bonus": {
+        "cashback_aed": 300,
+        "condition": "Spend AED 3,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Lounge Key",
+        "visits_per_year": 4,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": true,
+      "best_for": ["grocery", "cashback", "international_spends"],
+      "key_benefits": [
+        "5% on grocery",
+        "4% on international spends",
+        "4 lounge visits per year",
+        "Travel insurance"
+      ],
+      "tags": ["cashback", "grocery", "mid-tier"],
+      "url": "https://www.rakbank.ae/wps/portal/retail-banking/cards/credit-cards/world-credit-card"
+    },
+    {
+      "id": "hsbc_cashback",
+      "name": "HSBC Cashback Credit Card",
+      "bank": "HSBC UAE",
+      "network": "Visa",
+      "annual_fee_aed": 299,
+      "min_salary_aed": 5000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Cashback",
+        "flights_per_aed": 0.01,
+        "hotels_per_aed": 0.01,
+        "grocery_per_aed": 0.05,
+        "local_retail_per_aed": 0.015,
+        "international_per_aed": 0.015,
+        "online_per_aed": 0.025,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "5% on grocery (supermarkets)"
+      },
+      "signup_bonus": {
+        "cashback_aed": 150,
+        "condition": "Spend AED 1,500 in first month"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "best_for": ["grocery", "cashback", "everyday_spends"],
+      "key_benefits": [
+        "5% cashback on grocery",
+        "1.5% unlimited cashback on all other spends"
+      ],
+      "tags": ["cashback", "grocery", "entry-level"],
+      "url": "https://www.hsbc.ae/credit-cards/cashback/"
+    },
+    {
+      "id": "hsbc_advance",
+      "name": "HSBC Advance Credit Card",
+      "bank": "HSBC UAE",
+      "network": "Visa",
+      "annual_fee_aed": 0,
+      "min_salary_aed": 10000,
+      "currency": "AED",
+      "rewards": {
+        "type": "points",
+        "program": "HSBC Rewards",
+        "flights_per_aed": 2.0,
+        "hotels_per_aed": 1.5,
+        "grocery_per_aed": 1.0,
+        "local_retail_per_aed": 1.0,
+        "international_per_aed": 2.0,
+        "online_per_aed": 1.5,
+        "unit": "HSBC Points",
+        "redemption_note": "Transfer to airline miles or redeem for cashback"
+      },
+      "signup_bonus": {
+        "points": 10000,
+        "condition": "Spend AED 2,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["no_fee", "everyday_spends"],
+      "key_benefits": [
+        "No annual fee for HSBC Advance account holders",
+        "Points transferable to airline miles",
+        "Purchase protection"
+      ],
+      "tags": ["no-fee", "points", "everyday"],
+      "url": "https://www.hsbc.ae/credit-cards/advance/"
+    },
+    {
+      "id": "hsbc_premier",
+      "name": "HSBC Premier Credit Card",
+      "bank": "HSBC UAE",
+      "network": "Visa Infinite",
+      "annual_fee_aed": 0,
+      "min_salary_aed": 40000,
+      "currency": "AED",
+      "rewards": {
+        "type": "points",
+        "program": "HSBC Premier Rewards",
+        "flights_per_aed": 3.0,
+        "hotels_per_aed": 2.0,
+        "grocery_per_aed": 1.5,
+        "local_retail_per_aed": 1.5,
+        "international_per_aed": 3.0,
+        "online_per_aed": 2.0,
+        "unit": "HSBC Points",
+        "redemption_note": "Transfer to 10+ airline/hotel programs"
+      },
+      "signup_bonus": {
+        "points": 50000,
+        "condition": "Qualify for HSBC Premier and spend AED 5,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": "Unlimited",
+        "guests": 1
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["travel", "premium", "flexible_miles"],
+      "key_benefits": [
+        "No annual fee (Premier account required)",
+        "Unlimited Priority Pass lounge access",
+        "3x points on travel",
+        "Global transfer network",
+        "Worldwide emergency assistance"
+      ],
+      "tags": ["premium", "no-fee", "points", "travel"],
+      "url": "https://www.hsbc.ae/credit-cards/premier/"
+    },
+    {
+      "id": "sc_infinite",
+      "name": "Standard Chartered Visa Infinite Credit Card",
+      "bank": "Standard Chartered UAE",
+      "network": "Visa Infinite",
+      "annual_fee_aed": 1050,
+      "min_salary_aed": 30000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "SC Rewards 360",
+        "flights_per_aed": 2.0,
+        "hotels_per_aed": 2.0,
+        "grocery_per_aed": 1.5,
+        "local_retail_per_aed": 1.5,
+        "international_per_aed": 2.0,
+        "online_per_aed": 2.0,
+        "unit": "SC Rewards Points",
+        "redemption_note": "Transfer to 30+ airline and hotel programs"
+      },
+      "signup_bonus": {
+        "miles": 25000,
+        "condition": "Spend AED 4,000 in first 2 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": 6,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["travel", "flexible_miles"],
+      "key_benefits": [
+        "Transfer to 30+ partners including Emirates, Etihad, Marriott",
+        "6 Priority Pass lounge visits",
+        "Global travel insurance",
+        "Hotel privileges worldwide"
+      ],
+      "tags": ["travel", "miles", "flexible", "mid-tier"],
+      "url": "https://www.sc.com/ae/credit-cards/visa-infinite/"
+    },
+    {
+      "id": "sc_manhattan",
+      "name": "Standard Chartered Manhattan Credit Card",
+      "bank": "Standard Chartered UAE",
+      "network": "Mastercard",
+      "annual_fee_aed": 300,
+      "min_salary_aed": 8000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Cashback",
+        "flights_per_aed": 0.01,
+        "hotels_per_aed": 0.01,
+        "grocery_per_aed": 0.05,
+        "local_retail_per_aed": 0.015,
+        "international_per_aed": 0.015,
+        "online_per_aed": 0.03,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "5% on supermarkets (capped at AED 150/month)"
+      },
+      "signup_bonus": {
+        "cashback_aed": 200,
+        "condition": "Spend AED 2,000 in first month"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "best_for": ["grocery", "cashback"],
+      "key_benefits": [
+        "5% cashback on grocery",
+        "1.5% on all other spends",
+        "Instant cashback credited monthly"
+      ],
+      "tags": ["cashback", "grocery", "entry-level"],
+      "url": "https://www.sc.com/ae/credit-cards/manhattan-credit-card/"
+    },
+    {
+      "id": "citi_premiermiles",
+      "name": "Citi PremierMiles Credit Card",
+      "bank": "Citibank UAE",
+      "network": "Visa",
+      "annual_fee_aed": 600,
+      "min_salary_aed": 8000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Citi Miles",
+        "flights_per_aed": 3.0,
+        "hotels_per_aed": 3.0,
+        "grocery_per_aed": 1.0,
+        "local_retail_per_aed": 1.0,
+        "international_per_aed": 3.0,
+        "online_per_aed": 1.0,
+        "unit": "Citi Miles",
+        "redemption_note": "Transfer to 15+ airline partners including Emirates Skywards, Etihad, Air France-KLM"
+      },
+      "signup_bonus": {
+        "miles": 15000,
+        "condition": "Spend AED 3,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": 2,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["flights", "hotels", "travel_booking"],
+      "key_benefits": [
+        "3x miles on travel & hotels",
+        "Miles never expire",
+        "Transfer to 15+ airline programs",
+        "Travel insurance"
+      ],
+      "tags": ["miles", "travel", "flexible", "mid-tier"],
+      "url": "https://www.citibank.ae/en/credit-cards/premiermiles"
+    },
+    {
+      "id": "citi_cashback",
+      "name": "Citi Cashback Credit Card",
+      "bank": "Citibank UAE",
+      "network": "Visa",
+      "annual_fee_aed": 500,
+      "min_salary_aed": 8000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Cashback",
+        "flights_per_aed": 0.015,
+        "hotels_per_aed": 0.015,
+        "grocery_per_aed": 0.05,
+        "local_retail_per_aed": 0.02,
+        "international_per_aed": 0.02,
+        "online_per_aed": 0.03,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "5% on grocery (capped at AED 200/month)"
+      },
+      "signup_bonus": {
+        "cashback_aed": 250,
+        "condition": "Spend AED 2,000 in first month"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "best_for": ["grocery", "cashback", "everyday"],
+      "key_benefits": [
+        "5% on grocery",
+        "3% on online spends",
+        "2% on all other spends"
+      ],
+      "tags": ["cashback", "grocery", "mid-tier"],
+      "url": "https://www.citibank.ae/en/credit-cards/cashback"
+    },
+    {
+      "id": "dib_world_miles",
+      "name": "DIB World Miles Credit Card",
+      "bank": "Dubai Islamic Bank (DIB)",
+      "network": "Visa",
+      "annual_fee_aed": 500,
+      "min_salary_aed": 10000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "World Miles",
+        "flights_per_aed": 2.5,
+        "hotels_per_aed": 1.5,
+        "grocery_per_aed": 1.0,
+        "local_retail_per_aed": 1.0,
+        "international_per_aed": 2.5,
+        "online_per_aed": 1.5,
+        "unit": "World Miles",
+        "redemption_note": "Transfer to major airline programs (Sharia-compliant)"
+      },
+      "signup_bonus": {
+        "miles": 12000,
+        "condition": "Spend AED 3,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Lounge Key",
+        "visits_per_year": 4,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "sharia_compliant": true,
+      "best_for": ["flights", "travel", "sharia_compliant"],
+      "key_benefits": [
+        "Sharia-compliant",
+        "2.5x miles on flights",
+        "4 lounge visits",
+        "Travel insurance"
+      ],
+      "tags": ["miles", "travel", "islamic", "mid-tier"],
+      "url": "https://www.dib.ae/personal/cards/credit-cards/world-miles-credit-card"
+    },
+    {
+      "id": "dib_etihad_signature",
+      "name": "DIB Etihad Guest Visa Signature",
+      "bank": "Dubai Islamic Bank (DIB)",
+      "network": "Visa Signature",
+      "annual_fee_aed": 1200,
+      "min_salary_aed": 20000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "Etihad Guest",
+        "flights_per_aed": 2.5,
+        "hotels_per_aed": 1.5,
+        "grocery_per_aed": 1.25,
+        "local_retail_per_aed": 1.25,
+        "international_per_aed": 2.5,
+        "online_per_aed": 1.5,
+        "unit": "Etihad Guest Miles"
+      },
+      "signup_bonus": {
+        "miles": 15000,
+        "condition": "Spend AED 4,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Etihad Lounge + Lounge Key",
+        "visits_per_year": 6,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "sharia_compliant": true,
+      "best_for": ["flights", "etihad_travel", "sharia_compliant"],
+      "key_benefits": [
+        "Sharia-compliant",
+        "Etihad lounge access",
+        "2.5x Etihad Guest Miles on flights",
+        "Travel insurance"
+      ],
+      "tags": ["miles", "etihad", "islamic", "mid-tier"],
+      "url": "https://www.dib.ae/personal/cards/credit-cards/etihad-guest-visa-signature"
+    },
+    {
+      "id": "liv_credit_card",
+      "name": "Liv. Credit Card",
+      "bank": "Emirates NBD (Liv.)",
+      "network": "Visa",
+      "annual_fee_aed": 0,
+      "min_salary_aed": 3000,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Liv. Cashback",
+        "flights_per_aed": 0.005,
+        "hotels_per_aed": 0.005,
+        "grocery_per_aed": 0.01,
+        "local_retail_per_aed": 0.01,
+        "international_per_aed": 0.01,
+        "online_per_aed": 0.01,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "1% unlimited cashback"
+      },
+      "signup_bonus": null,
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "digital_first": true,
+      "best_for": ["no_fee", "entry_level", "digital_lifestyle"],
+      "key_benefits": [
+        "No annual fee",
+        "1% cashback on all spends",
+        "Digital-first banking",
+        "No minimum salary"
+      ],
+      "tags": ["no-fee", "cashback", "digital", "entry-level"],
+      "url": "https://www.liv.ae/credit-card"
+    },
+    {
+      "id": "enbd_lulu_titanium",
+      "name": "Lulu Emirates NBD Titanium Credit Card",
+      "bank": "Emirates NBD",
+      "network": "Mastercard",
+      "annual_fee_aed": 200,
+      "min_salary_aed": 5000,
+      "currency": "AED",
+      "rewards": {
+        "type": "points",
+        "program": "Lulu Points",
+        "flights_per_aed": 0,
+        "hotels_per_aed": 0,
+        "grocery_per_aed": 5.0,
+        "local_retail_per_aed": 2.0,
+        "international_per_aed": 2.0,
+        "online_per_aed": 2.0,
+        "unit": "Lulu Points",
+        "grocery_note": "5x Lulu Points at Lulu Hypermarket",
+        "redemption_note": "Redeem at Lulu Hypermarket stores only"
+      },
+      "signup_bonus": {
+        "points": 1000,
+        "condition": "First purchase at Lulu"
+      },
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["grocery", "lulu_shoppers"],
+      "key_benefits": [
+        "5x points at Lulu Hypermarket",
+        "Exclusive Lulu discounts",
+        "Easy redemption at Lulu stores"
+      ],
+      "tags": ["grocery", "co-brand", "retail", "entry-level"],
+      "url": "https://www.emiratesnbd.com/en/cards/credit-cards/lulu-credit-cards"
+    },
+    {
+      "id": "wio_everyday",
+      "name": "Wio Everyday Credit Card",
+      "bank": "Wio Bank",
+      "network": "Visa",
+      "annual_fee_aed": 0,
+      "min_salary_aed": 0,
+      "currency": "AED",
+      "rewards": {
+        "type": "cashback",
+        "program": "Cashback",
+        "flights_per_aed": 0.005,
+        "hotels_per_aed": 0.005,
+        "grocery_per_aed": 0.03,
+        "local_retail_per_aed": 0.01,
+        "international_per_aed": 0.01,
+        "online_per_aed": 0.02,
+        "unit": "AED cashback (as percentage)",
+        "grocery_note": "3% on grocery",
+        "online_note": "2% on online shopping"
+      },
+      "signup_bonus": null,
+      "lounge_access": {
+        "provided": false
+      },
+      "travel_insurance": false,
+      "contactless": true,
+      "cashback": true,
+      "digital_first": true,
+      "best_for": ["no_fee", "grocery", "digital"],
+      "key_benefits": [
+        "No annual fee",
+        "No minimum salary",
+        "3% on grocery",
+        "Digital banking"
+      ],
+      "tags": ["no-fee", "cashback", "grocery", "digital", "neobank"],
+      "url": "https://www.wio.io/credit-card"
+    },
+    {
+      "id": "fab_world_elite",
+      "name": "FAB World Elite Mastercard",
+      "bank": "First Abu Dhabi Bank (FAB)",
+      "network": "Mastercard World Elite",
+      "annual_fee_aed": 3150,
+      "min_salary_aed": 50000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "FAB Miles",
+        "flights_per_aed": 3.0,
+        "hotels_per_aed": 2.5,
+        "grocery_per_aed": 2.0,
+        "local_retail_per_aed": 2.0,
+        "international_per_aed": 3.0,
+        "online_per_aed": 2.5,
+        "unit": "FAB Miles",
+        "redemption_note": "Transfer to 15+ airline and hotel partners"
+      },
+      "signup_bonus": {
+        "miles": 75000,
+        "condition": "Spend AED 12,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Priority Pass",
+        "visits_per_year": "Unlimited",
+        "guests": 2
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "best_for": ["premium_travel", "high_spenders", "flexible_miles"],
+      "key_benefits": [
+        "75,000 welcome miles",
+        "3x miles on all travel",
+        "Unlimited lounge access with 2 guests",
+        "Comprehensive travel & medical insurance",
+        "Annual bonus miles for high spenders",
+        "Hotel status upgrades"
+      ],
+      "tags": ["ultra-premium", "miles", "flexible", "travel"],
+      "url": "https://www.bankfab.com/en-ae/personal/credit-cards/world-elite-mastercard"
+    },
+    {
+      "id": "adib_traveller",
+      "name": "ADIB Traveller Credit Card",
+      "bank": "Abu Dhabi Islamic Bank (ADIB)",
+      "network": "Visa",
+      "annual_fee_aed": 500,
+      "min_salary_aed": 8000,
+      "currency": "AED",
+      "rewards": {
+        "type": "miles",
+        "program": "ADIB Miles",
+        "flights_per_aed": 2.0,
+        "hotels_per_aed": 2.0,
+        "grocery_per_aed": 1.0,
+        "local_retail_per_aed": 1.0,
+        "international_per_aed": 2.0,
+        "online_per_aed": 1.5,
+        "unit": "ADIB Miles",
+        "redemption_note": "Transfer to airline miles or redeem for travel (Sharia-compliant)"
+      },
+      "signup_bonus": {
+        "miles": 10000,
+        "condition": "Spend AED 3,000 in first 3 months"
+      },
+      "lounge_access": {
+        "provided": true,
+        "type": "Lounge Key",
+        "visits_per_year": 4,
+        "guests": 0
+      },
+      "travel_insurance": true,
+      "contactless": true,
+      "cashback": false,
+      "sharia_compliant": true,
+      "best_for": ["travel", "flights", "sharia_compliant"],
+      "key_benefits": [
+        "Sharia-compliant",
+        "2x miles on flights & hotels",
+        "4 lounge visits",
+        "Travel insurance"
+      ],
+      "tags": ["miles", "travel", "islamic", "mid-tier"],
+      "url": "https://www.adib.ae/en/personal/cards/credit-cards/traveller"
+    }
+  ],
+  "airline_mile_partners": {
+    "Emirates Skywards": ["ENBD Skywards Cards", "SC Rewards 360", "HSBC Rewards", "Citi Miles"],
+    "Etihad Guest": ["ADCB Etihad Cards", "FAB Etihad Card", "DIB Etihad Card"],
+    "Air France-KLM Flying Blue": ["Citi Miles", "FAB Miles"],
+    "British Airways Avios": ["SC Rewards 360"],
+    "Qatar Airways Privilege Club": ["FAB Miles", "SC Rewards 360"]
+  },
+  "hotel_partners": {
+    "Marriott Bonvoy": ["SC Rewards 360", "FAB Miles", "ADCB TouchPoints"],
+    "Hilton Honors": ["Citi Miles", "FAB Miles"],
+    "IHG One Rewards": ["ADCB TouchPoints", "FAB Miles"],
+    "World of Hyatt": ["FAB Miles"]
+  },
+  "redemption_values_usd_per_mile_or_point": {
+    "Emirates Skywards Miles": 0.012,
+    "Etihad Guest Miles": 0.010,
+    "Citi Miles": 0.013,
+    "FAB Miles": 0.011,
+    "ADCB TouchPoints": 0.007,
+    "SC Rewards Points": 0.010,
+    "HSBC Points": 0.008,
+    "Smiles Points": 0.005,
+    "Mashreq Rewards": 0.006,
+    "Lulu Points": 0.004,
+    "ADIB Miles": 0.010
+  }
+}
