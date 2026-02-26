@@ -1,0 +1,7 @@
+config:
+  # Disable line-length for template files with long URLs/descriptions
+  MD013: false
+  # Project posts don't require a top-level heading as first line
+  MD041: false
+  # Bare URLs are acceptable in project posts (e.g. YouTube links)
+  MD034: false
